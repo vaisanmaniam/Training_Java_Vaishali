@@ -1,0 +1,49 @@
+Task 5 – Check Palindrome Route using Two Pointers
+Explanation: A route description is checked to determine whether it is a palindrome. 
+The program ignores case and separators such as spaces, hyphens and commas before comparing characters from both ends.
+
+Code-
+
+
+package Set3_Logistics;
+
+public class Task5 {
+
+    public static void main(String[] args) {
+
+        String route = "HUB01-HUB02-HUB01";
+
+        String cleaned = route
+                .replaceAll("[^a-zA-Z0-9]", "")
+                .toLowerCase();
+
+        int left = 0;
+        int right = cleaned.length() - 1;
+
+        boolean palindrome = true;
+
+        while (left < right) {
+
+            if (cleaned.charAt(left) != cleaned.charAt(right)) {
+                palindrome = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+
+        System.out.println("Original Route: " + route);
+
+        if (palindrome)
+            System.out.println("Route is a Palindrome");
+        else
+            System.out.println("Route is Not a Palindrome");
+
+        System.out.println("Time Complexity: O(n)");
+        System.out.println("Space Complexity: O(n)");
+    }
+}
+
+
+Complexity: O(n) time and O(n) space for the normalized string.
