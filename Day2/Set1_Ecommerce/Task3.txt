@@ -1,0 +1,118 @@
+Task 3 – Microservice Deployment Dependencies using Graph
+Explanation: A graph represents dependencies between microservices.
+A directed edge indicates that one service depends on another.
+Topological sorting using BFS gives a valid deployment order, while DFS detects circular dependencies.
+
+Code-
+
+package Set1_Ecommerce;
+
+import java.util.*;
+
+public class Task3 {
+
+    static Map<String, List<String>> graph = new LinkedHashMap<>();
+
+    static void add(String service) {
+        graph.putIfAbsent(service, new ArrayList<>());
+    }
+
+    static void connect(String from, String to) {
+        graph.get(from).add(to);
+    }
+
+    static void topologicalSort() {
+        Map<String, Integer> indegree = new HashMap<>();
+
+        for (String node : graph.keySet())
+            indegree.put(node, 0);
+
+        for (String node : graph.keySet())
+            for (String next : graph.get(node))
+                indegree.put(next, indegree.get(next) + 1);
+
+        Queue<String> queue = new LinkedList<>();
+
+        for (String node : indegree.keySet())
+            if (indegree.get(node) == 0)
+                queue.add(node);
+
+        List<String> order = new ArrayList<>();
+
+        while (!queue.isEmpty()) {
+            String node = queue.poll();
+            order.add(node);
+
+            for (String next : graph.get(node)) {
+                indegree.put(next, indegree.get(next) - 1);
+
+                if (indegree.get(next) == 0)
+                    queue.add(next);
+            }
+        }
+
+        if (order.size() == graph.size())
+            System.out.println("Deployment Order: " + order);
+        else
+            System.out.println("Circular Dependency Detected");
+    }
+
+    static boolean dfsCycle(String node, Set<String> visited,
+                            Set<String> path) {
+        visited.add(node);
+        path.add(node);
+
+        for (String next : graph.get(node)) {
+            if (path.contains(next))
+                return true;
+
+            if (!visited.contains(next) &&
+                    dfsCycle(next, visited, path))
+                return true;
+        }
+
+        path.remove(node);
+        return false;
+    }
+
+    static boolean hasCycle() {
+        Set<String> visited = new HashSet<>();
+        Set<String> path = new HashSet<>();
+
+        for (String node : graph.keySet())
+            if (!visited.contains(node) &&
+                    dfsCycle(node, visited, path))
+                return true;
+
+        return false;
+    }
+
+    public static void main(String[] args) {
+        add("Cart");
+        add("Pricing");
+        add("Inventory");
+        add("Payment");
+        add("Shipping");
+
+        connect("Cart", "Pricing");
+        connect("Pricing", "Inventory");
+        connect("Inventory", "Payment");
+        connect("Payment", "Shipping");
+
+        System.out.println("BFS Topological Deployment:");
+        topologicalSort();
+
+        System.out.println("DFS Cycle Detection: " +
+                (hasCycle() ? "Cycle Found" : "No Cycle"));
+
+        connect("Shipping", "Cart");
+
+        System.out.println("\nAfter Adding Circular Dependency:");
+        System.out.println("DFS Cycle Detection: " +
+                (hasCycle() ? "Cycle Found" : "No Cycle"));
+        topologicalSort();
+    }
+}
+
+
+Complexity: Topological sorting O(V + E); DFS cycle detection O(V + E). Space O(V + E).
