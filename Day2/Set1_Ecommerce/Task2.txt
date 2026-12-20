@@ -1,0 +1,84 @@
+Task 2 – Hash Table with Chaining and HashMap
+Explanation: A hash table stores SKU values using a hash function. 
+When two SKUs map to the same index, chaining stores both in a linked list at that index. 
+This program demonstrates a collision and compares custom chaining with Java's built-in HashMap over 100,000 SKUs.
+
+Code-
+
+package Set1_Ecommerce;
+
+import java.util.*;
+
+public class Task2 {
+
+    static class HashTable {
+        LinkedList<String>[] table;
+        int size;
+
+        @SuppressWarnings("unchecked")
+        HashTable(int size) {
+            this.size = size;
+            table = new LinkedList[size];
+
+            for (int i = 0; i < size; i++)
+                table[i] = new LinkedList<>();
+        }
+
+        int hash(String key) {
+            return Math.floorMod(key.hashCode(), size);
+        }
+
+        void put(String key) {
+            int index = hash(key);
+
+            if (!table[index].contains(key))
+                table[index].add(key);
+        }
+
+        boolean search(String key) {
+            return table[hash(key)].contains(key);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        HashTable custom = new HashTable(10);
+
+        custom.put("SKU-101");
+        custom.put("SKU-111");
+
+        System.out.println("Collision Demonstration:");
+        System.out.println("SKU-101 Index: " + custom.hash("SKU-101"));
+        System.out.println("SKU-111 Index: " + custom.hash("SKU-111"));
+
+        System.out.println("SKU-101 Found: " + custom.search("SKU-101"));
+        System.out.println("SKU-111 Found: " + custom.search("SKU-111"));
+
+        HashMap<String, Integer> map = new HashMap<>();
+        HashTable table = new HashTable(200003);
+
+        for (int i = 0; i < 100000; i++) {
+            String sku = "SKU-" + i;
+            map.put(sku, i);
+            table.put(sku);
+        }
+
+        String target = "SKU-99999";
+
+        long start = System.nanoTime();
+        boolean customResult = table.search(target);
+        long customTime = System.nanoTime() - start;
+
+        start = System.nanoTime();
+        boolean mapResult = map.containsKey(target);
+        long mapTime = System.nanoTime() - start;
+
+        System.out.println("\nTotal SKUs: 100000");
+        System.out.println("Custom Hash Table Found: " + customResult);
+        System.out.println("Custom Hash Table Time: " + customTime + " ns");
+        System.out.println("HashMap Found: " + mapResult);
+        System.out.println("HashMap Time: " + mapTime + " ns");
+    }
+}
+
+Complexity: Average insertion and lookup O(1); worst-case lookup O(n). Space O(n). Actual timing varies by machine.
