@@ -1,0 +1,52 @@
+Task 2 – Hashing for Duplicate and Near-Duplicate Claims
+Explanation: Claims are considered duplicates when they have the same policy number and incident date, ignoring differences in letter case and spacing.
+A normalized key and HashMap are used to identify duplicates.
+
+Code-
+
+
+package Set2_Insurance;
+
+import java.util.*;
+
+public class Task2 {
+
+    static String normalize(String value) {
+        return value.replaceAll("\\s+", "").toLowerCase();
+    }
+
+    public static void main(String[] args) {
+
+        String[][] claims = {
+            {"POLICY 101", "2026-12-01"},
+            {"POLICY 102", "2026-12-02"},
+            {"policy101", "2026-12-01"},
+            {"POLICY 103", "2026-12-03"},
+            {" Policy 102 ", "2026-12-02"}
+        };
+
+        Map<String, Integer> map = new HashMap<>();
+
+        for (String[] claim : claims) {
+
+            String key = normalize(claim[0]) + "|" +
+                         normalize(claim[1]);
+
+            if (map.containsKey(key)) {
+                System.out.println("Duplicate Claim Found:");
+                System.out.println("Policy: " + claim[0]);
+                System.out.println("Incident Date: " + claim[1]);
+            } else {
+                map.put(key, 1);
+            }
+        }
+
+        System.out.println("\nUnique Claims: " + map.size());
+        System.out.println("Data Structure: HashMap");
+        System.out.println("Average Time Complexity: O(n)");
+        System.out.println("Space Complexity: O(n)");
+    }
+}
+
+
+Complexity: O(n) average overall and O(n) space. Hash collisions are handled internally by the HashMap.
