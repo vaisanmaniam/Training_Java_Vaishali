@@ -1,0 +1,45 @@
+Task 5 – Two Pointers for Gift-Card Value
+Explanation: Given a sorted list of order values, two pointers start at opposite ends. If their sum is too small, move the left pointer forward; if too large, move the right pointer backward. 
+This finds all matching pairs efficiently.
+
+Code-
+
+package Set1_Ecommerce;
+
+public class Task5 {
+
+    public static void main(String[] args) {
+
+        int[] orders = {100, 150, 200, 250, 300, 350, 400, 450};
+        int target = 550;
+
+        int left = 0;
+        int right = orders.length - 1;
+        boolean found = false;
+
+        System.out.println("Gift Card Value: " + target);
+        System.out.println("Matching Order Pairs:");
+
+        while (left < right) {
+            int sum = orders[left] + orders[right];
+
+            if (sum == target) {
+                System.out.println(orders[left] + " + " +
+                        orders[right] + " = " + target);
+                found = true;
+                left++;
+                right--;
+            } else if (sum < target) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+
+        if (!found)
+            System.out.println("No Matching Pairs Found");
+    }
+}
+
+
+Complexity: O(n) time and O(1) extra space.
