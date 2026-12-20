@@ -1,0 +1,80 @@
+Task 1 – Binary Search Tree of Hub Codes
+Explanation: A BST stores logistics hub codes and supports insertion and searching. 
+The program calculates tree height and demonstrates how sorted insertion can create an unbalanced tree.
+
+Code-
+
+package Set3_Logistics;
+
+public class Task1 {
+
+    static class Node {
+        String code;
+        Node left, right;
+
+        Node(String code) {
+            this.code = code;
+        }
+    }
+
+    static Node insert(Node root, String code) {
+        if (root == null) return new Node(code);
+
+        if (code.compareTo(root.code) < 0)
+            root.left = insert(root.left, code);
+        else if (code.compareTo(root.code) > 0)
+            root.right = insert(root.right, code);
+
+        return root;
+    }
+
+    static boolean search(Node root, String code) {
+        if (root == null) return false;
+        if (root.code.equals(code)) return true;
+
+        if (code.compareTo(root.code) < 0)
+            return search(root.left, code);
+
+        return search(root.right, code);
+    }
+
+    static int height(Node root) {
+        if (root == null) return 0;
+
+        return 1 + Math.max(height(root.left), height(root.right));
+    }
+
+    public static void main(String[] args) {
+
+        String[] hubs = {
+            "HUB50", "HUB30", "HUB70", "HUB20",
+            "HUB40", "HUB60", "HUB80"
+        };
+
+        Node root = null;
+
+        for (String hub : hubs)
+            root = insert(root, hub);
+
+        System.out.println("Hub Codes Inserted: " + hubs.length);
+        System.out.println("Tree Height: " + height(root));
+
+        System.out.println("Search HUB40: " +
+                (search(root, "HUB40") ? "Found" : "Not Found"));
+
+        Node sortedRoot = null;
+
+        String[] sortedHubs = {
+            "HUB10", "HUB20", "HUB30", "HUB40", "HUB50"
+        };
+
+        for (String hub : sortedHubs)
+            sortedRoot = insert(sortedRoot, hub);
+
+        System.out.println("Height with Sorted Input: " +
+                height(sortedRoot));
+    }
+}
+
+
+Complexity: Average insertion/search O(log n), worst O(n). Height calculation O(n).
