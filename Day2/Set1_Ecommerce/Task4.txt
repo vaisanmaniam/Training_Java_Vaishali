@@ -1,0 +1,46 @@
+Task 4 – Busiest Continuous 3-Hour Window
+Explanation: Sliding Window finds the continuous three-hour period with the highest total requests.
+Instead of recalculating every three-hour sum, it removes the outgoing value and adds the incoming value.
+
+Code-
+
+
+package Set1_Ecommerce;
+
+public class Task4 {
+
+    public static void main(String[] args) {
+
+        int[] requests = {
+            120, 150, 180, 200, 250, 300,
+            280, 220, 190, 170, 160, 140,
+            130, 180, 210, 260, 310, 350,
+            320, 270, 230, 200, 160, 130
+        };
+
+        int window = 3;
+        int sum = 0;
+
+        for (int i = 0; i < window; i++)
+            sum += requests[i];
+
+        int maxSum = sum;
+        int start = 0;
+
+        for (int i = window; i < requests.length; i++) {
+            sum += requests[i] - requests[i - window];
+
+            if (sum > maxSum) {
+                maxSum = sum;
+                start = i - window + 1;
+            }
+        }
+
+        System.out.println("Busiest 3-Hour Window:");
+        System.out.println("Starting Hour: " + start);
+        System.out.println("Ending Hour: " + (start + 2));
+        System.out.println("Total Requests: " + maxSum);
+    }
+}
+
+Complexity: O(n) time and O(1) extra space.
