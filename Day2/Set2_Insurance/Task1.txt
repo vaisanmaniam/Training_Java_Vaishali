@@ -1,0 +1,88 @@
+Task 1 – Binary Search Tree of Claim IDs
+Explanation: This program stores claim IDs in a BST, supports insertion and searching, and displays all three traversals. 
+Inorder traversal produces the claim IDs in ascending order.
+
+Code-
+
+package Set2_Insurance;
+
+public class Task1 {
+
+    static class Node {
+        int id;
+        Node left, right;
+
+        Node(int id) {
+            this.id = id;
+        }
+    }
+
+    static Node insert(Node root, int id) {
+        if (root == null) return new Node(id);
+
+        if (id < root.id)
+            root.left = insert(root.left, id);
+        else if (id > root.id)
+            root.right = insert(root.right, id);
+
+        return root;
+    }
+
+    static boolean search(Node root, int id) {
+        if (root == null) return false;
+        if (root.id == id) return true;
+
+        if (id < root.id)
+            return search(root.left, id);
+
+        return search(root.right, id);
+    }
+
+    static void inorder(Node root) {
+        if (root != null) {
+            inorder(root.left);
+            System.out.print(root.id + " ");
+            inorder(root.right);
+        }
+    }
+
+    static void preorder(Node root) {
+        if (root != null) {
+            System.out.print(root.id + " ");
+            preorder(root.left);
+            preorder(root.right);
+        }
+    }
+
+    static void postorder(Node root) {
+        if (root != null) {
+            postorder(root.left);
+            postorder(root.right);
+            System.out.print(root.id + " ");
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] claims = {105, 102, 108, 101, 104, 107, 110};
+
+        Node root = null;
+
+        for (int id : claims)
+            root = insert(root, id);
+
+        System.out.print("Inorder: ");
+        inorder(root);
+
+        System.out.print("\nPreorder: ");
+        preorder(root);
+
+        System.out.print("\nPostorder: ");
+        postorder(root);
+
+        System.out.println("\nSearch 107: " +
+                (search(root, 107) ? "Found" : "Not Found"));
+    }
+}
+
+
+Complexity: Average insertion/search O(log n), worst O(n); traversal O(n).
