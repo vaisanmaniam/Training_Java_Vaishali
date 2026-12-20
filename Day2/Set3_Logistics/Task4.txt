@@ -1,0 +1,48 @@
+Task 4 – Sliding Window for Highest 4-Hour Average
+Explanation: This program finds the four-hour period with the highest average parcel count. 
+Sliding Window calculates the initial sum and updates it by removing the outgoing value and adding the next value.
+
+Code-
+
+package Set3_Logistics;
+
+public class Task4 {
+
+    public static void main(String[] args) {
+
+        int[] parcels = {
+            100, 120, 150, 180, 250, 300,
+            350, 320, 280, 200, 170, 140
+        };
+
+        int window = 4;
+        int sum = 0;
+
+        for (int i = 0; i < window; i++)
+            sum += parcels[i];
+
+        int maxSum = sum;
+        int start = 0;
+
+        for (int i = window; i < parcels.length; i++) {
+
+            sum += parcels[i] - parcels[i - window];
+
+            if (sum > maxSum) {
+                maxSum = sum;
+                start = i - window + 1;
+            }
+        }
+
+        double average = (double) maxSum / window;
+
+        System.out.println("Highest 4-Hour Parcel Window:");
+        System.out.println("Starting Hour: " + start);
+        System.out.println("Ending Hour: " + (start + 3));
+        System.out.println("Total Parcels: " + maxSum);
+        System.out.println("Highest Average: " + average);
+    }
+}
+
+
+Complexity: O(n) time and O(1) extra space.
