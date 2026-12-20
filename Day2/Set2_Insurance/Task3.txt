@@ -1,0 +1,118 @@
+Task 3 – Claim Approval Graph, BFS and DFS
+Explanation: A directed graph represents claim approval stages. 
+BFS finds the shortest path in number of edges between two stages. 
+DFS detects cycles in the approval process.
+
+Code-
+
+
+package Set2_Insurance;
+
+import java.util.*;
+
+public class Task3 {
+
+    static Map<String, List<String>> graph = new LinkedHashMap<>();
+
+    static void add(String stage) {
+        graph.putIfAbsent(stage, new ArrayList<>());
+    }
+
+    static void connect(String from, String to) {
+        graph.get(from).add(to);
+    }
+
+    static void bfs(String start, String target) {
+
+        Queue<String> queue = new LinkedList<>();
+        Map<String, String> parent = new HashMap<>();
+
+        queue.add(start);
+        parent.put(start, null);
+
+        while (!queue.isEmpty()) {
+            String current = queue.poll();
+
+            if (current.equals(target)) {
+                List<String> path = new ArrayList<>();
+
+                while (current != null) {
+                    path.add(current);
+                    current = parent.get(current);
+                }
+
+                Collections.reverse(path);
+                System.out.println("Shortest Path: " + path);
+                return;
+            }
+
+            for (String next : graph.get(current)) {
+                if (!parent.containsKey(next)) {
+                    parent.put(next, current);
+                    queue.add(next);
+                }
+            }
+        }
+
+        System.out.println("No Path Found");
+    }
+
+    static boolean dfs(String node, Set<String> visited,
+                       Set<String> path) {
+
+        visited.add(node);
+        path.add(node);
+
+        for (String next : graph.get(node)) {
+            if (path.contains(next))
+                return true;
+
+            if (!visited.contains(next) &&
+                    dfs(next, visited, path))
+                return true;
+        }
+
+        path.remove(node);
+        return false;
+    }
+
+    static boolean hasCycle() {
+        Set<String> visited = new HashSet<>();
+        Set<String> path = new HashSet<>();
+
+        for (String node : graph.keySet()) {
+            if (!visited.contains(node) &&
+                    dfs(node, visited, path))
+                return true;
+        }
+
+        return false;
+    }
+
+    public static void main(String[] args) {
+
+        add("Registration");
+        add("Assessment");
+        add("Surveyor");
+        add("Settlement");
+
+        connect("Registration", "Assessment");
+        connect("Assessment", "Surveyor");
+        connect("Surveyor", "Settlement");
+
+        System.out.println("BFS Shortest Path:");
+        bfs("Registration", "Settlement");
+
+        System.out.println("DFS Cycle Detection: " +
+                (hasCycle() ? "Cycle Found" : "No Cycle"));
+
+        connect("Settlement", "Assessment");
+
+        System.out.println("\nAfter Adding a Loop:");
+        System.out.println("DFS Cycle Detection: " +
+                (hasCycle() ? "Cycle Found" : "No Cycle"));
+    }
+}
+
+
+Complexity: BFS O(V + E), DFS O(V + E), space O(V + E).
