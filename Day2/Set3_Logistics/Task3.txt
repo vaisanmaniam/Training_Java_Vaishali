@@ -1,0 +1,97 @@
+Task 3 – Logistics Network using BFS and DFS
+Explanation: An adjacency list represents 10 logistics hubs and their direct routes. 
+BFS finds the route with the fewest hops between two hubs, while DFS lists all hubs reachable from the central depot.
+
+Code-
+
+package Set3_Logistics;
+
+import java.util.*;
+
+public class Task3 {
+
+    static Map<String, List<String>> graph = new LinkedHashMap<>();
+
+    static void addHub(String hub) {
+        graph.putIfAbsent(hub, new ArrayList<>());
+    }
+
+    static void connect(String from, String to) {
+        graph.get(from).add(to);
+        graph.get(to).add(from);
+    }
+
+    static void bfs(String start, String destination) {
+
+        Queue<String> queue = new LinkedList<>();
+        Map<String, String> parent = new HashMap<>();
+
+        queue.add(start);
+        parent.put(start, null);
+
+        while (!queue.isEmpty()) {
+
+            String current = queue.poll();
+
+            if (current.equals(destination)) {
+                List<String> path = new ArrayList<>();
+
+                while (current != null) {
+                    path.add(current);
+                    current = parent.get(current);
+                }
+
+                Collections.reverse(path);
+                System.out.println("Shortest Route: " + path);
+                return;
+            }
+
+            for (String next : graph.get(current)) {
+                if (!parent.containsKey(next)) {
+                    parent.put(next, current);
+                    queue.add(next);
+                }
+            }
+        }
+
+        System.out.println("No Route Found");
+    }
+
+    static void dfs(String hub, Set<String> visited) {
+        visited.add(hub);
+        System.out.print(hub + " ");
+
+        for (String next : graph.get(hub)) {
+            if (!visited.contains(next))
+                dfs(next, visited);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        for (int i = 1; i <= 10; i++)
+            addHub(String.format("HUB%02d", i));
+
+        connect("HUB01", "HUB02");
+        connect("HUB01", "HUB03");
+        connect("HUB02", "HUB04");
+        connect("HUB03", "HUB05");
+        connect("HUB04", "HUB06");
+        connect("HUB05", "HUB06");
+        connect("HUB06", "HUB07");
+        connect("HUB07", "HUB08");
+        connect("HUB08", "HUB09");
+        connect("HUB09", "HUB10");
+
+        System.out.println("Total Hubs: " + graph.size());
+
+        System.out.println("\nBFS Shortest Route:");
+        bfs("HUB01", "HUB10");
+
+        System.out.println("\nDFS Reachable Hubs:");
+        dfs("HUB01", new HashSet<>());
+    }
+}
+
+
+Complexity: BFS O(V + E), DFS O(V + E), space O(V + E).
