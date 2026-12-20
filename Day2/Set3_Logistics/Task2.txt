@@ -1,0 +1,50 @@
+Task 2 – HashMap for Parcel Tracking and Duplicate Scans
+Explanation: A HashMap stores parcel tracking numbers and their scanned hub codes. 
+If a parcel is scanned again at the same hub, the program reports a duplicate scan.
+
+Code-
+
+package Set3_Logistics;
+
+import java.util.*;
+
+public class Task2 {
+
+    public static void main(String[] args) {
+
+        Map<String, Set<String>> tracking = new HashMap<>();
+
+        String[][] scans = {
+            {"P101", "HUB01"},
+            {"P102", "HUB02"},
+            {"P101", "HUB01"},
+            {"P103", "HUB03"},
+            {"P102", "HUB04"},
+            {"P102", "HUB02"},
+            {"P104", "HUB01"}
+        };
+
+        for (String[] scan : scans) {
+
+            String parcel = scan[0];
+            String hub = scan[1];
+
+            tracking.putIfAbsent(parcel, new HashSet<>());
+
+            if (!tracking.get(parcel).add(hub)) {
+                System.out.println("Duplicate Scan Detected:");
+                System.out.println("Parcel: " + parcel);
+                System.out.println("Hub: " + hub);
+                System.out.println();
+            }
+        }
+
+        System.out.println("Total Parcels: " + tracking.size());
+        System.out.println("Data Structure: HashMap with HashSet");
+        System.out.println("Average Time Complexity: O(1) per scan");
+        System.out.println("Space Complexity: O(n)");
+    }
+}
+
+
+Complexity: Average O(1) per scan and O(n) space.
