@@ -1,0 +1,51 @@
+Task 4 – Longest Consecutive Run of Days with Claims Above 100
+Explanation: This program identifies the longest continuous sequence of days on which claim counts exceeded 100. 
+It scans the daily counts and tracks the current and maximum consecutive runs.
+
+Code-
+
+package Set2_Insurance;
+
+public class Task4 {
+
+    public static void main(String[] args) {
+
+        int[] claims = {
+            120, 150, 90, 130, 145, 160,
+            170, 80, 110, 125, 140, 95
+        };
+
+        int current = 0;
+        int maximum = 0;
+        int start = 0;
+        int bestStart = -1;
+
+        for (int i = 0; i < claims.length; i++) {
+
+            if (claims[i] > 100) {
+                if (current == 0)
+                    start = i;
+
+                current++;
+
+                if (current > maximum) {
+                    maximum = current;
+                    bestStart = start;
+                }
+            } else {
+                current = 0;
+            }
+        }
+
+        System.out.println("Longest Consecutive Days: " + maximum);
+
+        if (maximum > 0) {
+            System.out.println("Starting Day: " + (bestStart + 1));
+            System.out.println("Ending Day: " +
+                    (bestStart + maximum));
+        }
+    }
+}
+
+
+Complexity: O(n) time and O(1) extra space.
