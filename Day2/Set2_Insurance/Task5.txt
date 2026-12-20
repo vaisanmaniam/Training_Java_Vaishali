@@ -1,0 +1,45 @@
+Task 5 – Merge Two Sorted Claim Lists using Two Pointers
+Explanation: Two sorted claim lists from different regional offices are merged into one sorted list using two pointers.
+No additional sorting algorithm is required.
+
+Code-
+
+package Set2_Insurance;
+
+import java.util.Arrays;
+
+public class Task5 {
+
+    public static void main(String[] args) {
+
+        int[] office1 = {101, 105, 109, 115, 120};
+        int[] office2 = {102, 104, 110, 118, 125};
+
+        int[] result = new int[office1.length + office2.length];
+
+        int i = 0;
+        int j = 0;
+        int k = 0;
+
+        while (i < office1.length && j < office2.length) {
+            if (office1[i] <= office2[j]) {
+                result[k++] = office1[i++];
+            } else {
+                result[k++] = office2[j++];
+            }
+        }
+
+        while (i < office1.length)
+            result[k++] = office1[i++];
+
+        while (j < office2.length)
+            result[k++] = office2[j++];
+
+        System.out.println("Office 1: " + Arrays.toString(office1));
+        System.out.println("Office 2: " + Arrays.toString(office2));
+        System.out.println("Merged Claims: " + Arrays.toString(result));
+    }
+}
+
+
+Complexity: O(n + m) time and O(n + m) output space.
