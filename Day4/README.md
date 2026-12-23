@@ -20,10 +20,6 @@ The official assignment PDF gives the scenarios and some fixed inputs, but it re
 
 All simulated values are labelled in the relevant files. They are internally aligned for the purpose of the exercise and should be replaced if the trainer later provides the missing tables.
 
-## Practical Evidence
-
-JIRA boards, screenshots, and any live demonstrations are not represented as completed in these written files. Add genuine screenshots/evidence separately after completing those practical activities.
-
 ## Quick Consistency Notes
 
 - **Wallet Sprint:** Average velocity is 22.67 SP, rounded to 23 SP; the Day 4 change swaps 5 SP out for 5 SP in; the simulated burndown ends at 0 SP.
