@@ -1,0 +1,15 @@
+CREATE DATABASE IF NOT EXISTS day9_retail; USE day9_retail;
+DROP TABLE IF EXISTS follow_up; DROP TABLE IF EXISTS order_line; DROP TABLE IF EXISTS customer_order; DROP TABLE IF EXISTS stock; DROP TABLE IF EXISTS product; DROP TABLE IF EXISTS supplier; DROP TABLE IF EXISTS customer;
+CREATE TABLE customer(customer_id INT PRIMARY KEY AUTO_INCREMENT, customer_name VARCHAR(100) NOT NULL,email VARCHAR(150) UNIQUE NOT NULL);
+CREATE TABLE supplier(supplier_id INT PRIMARY KEY AUTO_INCREMENT,supplier_name VARCHAR(100) NOT NULL);
+CREATE TABLE product(product_id INT PRIMARY KEY AUTO_INCREMENT,product_name VARCHAR(120) NOT NULL,cost_price DECIMAL(10,2) NOT NULL,selling_price DECIMAL(10,2) NOT NULL,supplier_id INT NOT NULL,FOREIGN KEY(supplier_id) REFERENCES supplier(supplier_id));
+CREATE TABLE stock(product_id INT PRIMARY KEY,quantity INT NOT NULL,reorder_level INT NOT NULL,FOREIGN KEY(product_id) REFERENCES product(product_id),CHECK(quantity>=0));
+CREATE TABLE customer_order(order_id INT PRIMARY KEY AUTO_INCREMENT,customer_id INT NOT NULL,order_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,status VARCHAR(20) NOT NULL DEFAULT 'PENDING',FOREIGN KEY(customer_id) REFERENCES customer(customer_id));
+CREATE TABLE order_line(order_line_id INT PRIMARY KEY AUTO_INCREMENT,order_id INT NOT NULL,product_id INT NOT NULL,quantity INT NOT NULL,unit_price DECIMAL(10,2) NOT NULL,FOREIGN KEY(order_id) REFERENCES customer_order(order_id),FOREIGN KEY(product_id) REFERENCES product(product_id),CHECK(quantity>0));
+CREATE TABLE follow_up(follow_up_id INT PRIMARY KEY AUTO_INCREMENT,order_id INT NOT NULL,note VARCHAR(255) NOT NULL,created_at DATETIME DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(order_id) REFERENCES customer_order(order_id));
+INSERT INTO customer(customer_name,email) VALUES('Asha','asha@example.com'),('Bala','bala@example.com'),('Charan','charan@example.com');
+INSERT INTO supplier(supplier_name) VALUES('North Supplies'),('Metro Wholesale');
+INSERT INTO product(product_name,cost_price,selling_price,supplier_id) VALUES('Keyboard',450,699,1),('Mouse',180,299,2),('Monitor',5200,6999,1);
+INSERT INTO stock VALUES(1,25,5),(2,4,10),(3,12,3);
+INSERT INTO customer_order(customer_id,order_date,status) VALUES(1,NOW()-INTERVAL 5 DAY,'PENDING'),(2,NOW()-INTERVAL 1 DAY,'PENDING'),(3,NOW()-INTERVAL 7 DAY,'SHIPPED');
+INSERT INTO order_line(order_id,product_id,quantity,unit_price) VALUES(1,1,2,699),(1,2,1,299),(2,2,1,299),(3,3,1,6999);
