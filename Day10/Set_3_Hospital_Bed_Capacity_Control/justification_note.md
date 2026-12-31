@@ -1,0 +1,4 @@
+# Hospital bed capacity – justification
+CHECK is suitable for row-local rules such as capacity >= 0, but cannot compare the count of admission rows with ward capacity. A stored procedure is preferable when admission must coordinate bed assignment, billing, notifications and locks. A trigger ensures direct inserts from any client encounter the same guard.
+Concurrency caveat: this COUNT-based trigger is an instructional example, not a fully safe concurrent capacity controller. Two sessions can both observe a free bed. A production solution should serialize admissions by locking the ward row in a stored procedure, then count and insert in one transaction.
+JDBC test: use PreparedStatement to INSERT admission; catch SQLException; inspect getSQLState() (expected 45000) and getMessage(); query admission and admission_audit to verify rejected inserts created no rows. Use try-with-resources.

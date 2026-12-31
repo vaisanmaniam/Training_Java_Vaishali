@@ -1,0 +1,3 @@
+# MySQL trigger limitations – Bank
+MySQL has no INSTEAD OF triggers (often used to redirect writes to views). Use an updatable view or stored procedure/application service for that workflow. A BEFORE trigger validates/changes NEW values on a base-table write; CHECK is simpler for row-local invariants.
+The BEFORE UPDATE trigger blocks negative savings balances. For InnoDB, a trigger error rolls back the failing statement. In an explicit transaction, earlier successful statements remain pending until COMMIT/ROLLBACK. Trigger audit rows are row-level. CURRENT_USER() is the database account, not necessarily the application end user.
